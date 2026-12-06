@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="Map fields with a GPS / RTK receiver and lay out seeds, plants and trees." />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <title>FieldMapper</title>
+    <script type="module" crossorigin src="./assets/index-3NK389_C.js"></script>
+  </head>
+  <body>
+    <div id="app" data-panel="closed">
+      <div id="map"></div>
+
+      <!-- floating GPS status pill -->
+      <button id="gpsChip" class="pill" data-act="tab" data-tab="gps" title="GPS status">
+        <i class="dot"></i><b id="chipLabel">No GPS</b><span id="gpsMini" class="mini"></span>
+      </button>
+
+      <!-- floating round map buttons -->
+      <div id="mapTools">
+        <button class="fab compass" data-act="orient" id="btnCompass" title="North up"><svg viewBox="0 0 24 24" id="compassNeedle"><path d="M12 2 15.5 12h-7Z" fill="#e5484d"/><path d="M12 22 8.5 12h7Z" fill="#9aa39c"/><circle cx="12" cy="12" r="1.6" fill="#fff"/></svg></button>
+        <button class="fab" data-act="follow" id="btnFollow" title="Follow my position" data-icon="locate"></button>
+        <button class="fab" data-act="baseLayer" title="Change map" data-icon="layers"></button>
+        <button class="fab" data-act="fitField" title="Zoom to field" data-icon="fit"></button>
+        <button class="fab" data-act="measure" title="Measure distance / area" data-icon="measure"></button>
+      </div>
+
+      <div id="modeBar" class="modebar" hidden></div>
+      <button id="recenter" class="recenter" data-act="recenter" hidden><span data-icon="locate"></span>Re-center</button>
+      <div id="mapSheet" class="mapsheet" hidden></div>
+
+      <!-- small context card shown while the panel is closed -->
+      <div id="ctxCard" class="ctx" hidden></div>
+      <!-- details of a tapped planting point -->
+      <div id="pointCard" class="ctx pcard" hidden></div>
+
+      <div id="stakeHud" class="hud" hidden>
+        <div class="hud-head"><b id="hudTitle"></b><span id="hudProg"></span></div>
+        <div class="hud-body">
+          <div class="hud-arrow"><svg id="hudArrow" viewBox="0 0 100 100"><path d="M50 6 80 84 50 66 20 84Z"/></svg><canvas id="hudBull" hidden></canvas></div>
+          <div class="hud-main">
+            <div id="hudDist" class="hud-dist">–</div>
+            <div id="hudOff" class="hud-off"></div>
+            <div id="hudInfo" class="hud-info"></div>
+          </div>
+          <div class="hud-btns">
+            <button class="btn primary" data-act="stakeMark" data-icon-label="check">Done</button>
+            <div class="hud-btn-row"><button class="btn" data-act="stakeSkip" data-icon-label="skip" title="Skip for now">Skip</button><button class="btn" data-act="stakeBlock" data-icon-label="ban" title="Can't plant here (stone, pipe, …)">Block</button></div>
+          </div>
+        </div>
+        <button class="hud-close" data-act="stakeStop" title="Stop" data-icon="x"></button>
+      </div>
+
+      <!-- tractor guidance: lightbar on top, job card at the bottom -->
+      <div id="lightbar" class="lightbar" hidden></div>
+      <div id="driveBar" class="drivebar" hidden></div>
+
+      <!-- sliding panel (bottom sheet on phones, floating card on desktop) -->
+      <aside id="panel" data-size="closed">
+        <div class="grip" data-act="grip"><span></span></div>
+        <header class="panel-head">
+          <h2 id="panelTitle"></h2>
+          <button class="iconbtn" data-act="closePanel" title="Close" data-icon="x"></button>
+        </header>
+        <div id="panelBody"></div>
+      </aside>
+
+      <!-- bottom navigation (side rail on desktop) -->
+      <nav id="tabs"></nav>
+
+      <div id="toasts"></div>
+      <input type="file" id="replayFile" accept=".nmea,.txt,.log,.ubx,text/plain" hidden />
+      <input type="file" id="importFile" accept=".geojson,.json,.kml,.gpx,application/vnd.google-earth.kml+xml,application/gpx+xml" hidden />
+      <input type="file" id="restoreFile" accept=".json" hidden />
+    </div>
+  </body>
+</html>
