@@ -8,7 +8,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <title>FieldMapper</title>
-    <script type="module" crossorigin src="./assets/index-3NK389_C.js"></script>
+    <script type="module" crossorigin src="./assets/index-Q4MAjnyC.js"></script>
   </head>
   <body>
     <div id="app" data-panel="closed">
@@ -50,6 +50,11 @@
             <button class="btn primary" data-act="stakeMark" data-icon-label="check">Done</button>
             <div class="hud-btn-row"><button class="btn" data-act="stakeSkip" data-icon-label="skip" title="Skip for now">Skip</button><button class="btn" data-act="stakeBlock" data-icon-label="ban" title="Can't plant here (stone, pipe, …)">Block</button></div>
           </div>
+        </div>
+        <div id="hudLevel" class="hud-level" hidden>
+          <canvas id="hudLevelCv"></canvas>
+          <div class="hl-main"><b id="hudLevelTilt"></b><span id="hudLevelInfo"></span></div>
+          <button class="btn sm" data-act="levelCal" id="hudLevelCal" title="Hold the pole plumb (pole bubble centred), then tap">Calibrate</button>
         </div>
         <button class="hud-close" data-act="stakeStop" title="Stop" data-icon="x"></button>
       </div>
